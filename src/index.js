@@ -20,7 +20,7 @@ if (currentMinutes < 10) {
 
 let currentDate = `${currentDay} ${currentHour}:${currentMinutes}`;
 
-// Feature 2: Search for a city
+// Search for a city
 
 function handleSearchSubmit(event) {
   event.preventDefault();
@@ -39,9 +39,9 @@ function searchCity(city) {
   let apiKey = "a00ba857cd1c4b1ta40e8eb184dd3fo0";
   let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}&units=metric`;
 
-  console.log(apiUrl);
-axios.get(apiUrl).then(refreshWeather);
+  axios.get(apiUrl).then(refreshWeather);
 }
+
 function refreshWeather(response) {
   console.log("City:", response.data.city);
   console.log("Temperature:", response.data.temperature.current);
@@ -49,18 +49,21 @@ function refreshWeather(response) {
   let temperature = Math.round(response.data.temperature.current);
   let temperatureElement = document.querySelector("#temperature");
 
-  console.log("Temperature element:", temperatureElement);
-
   temperatureElement.innerHTML = temperature;
-  let descriptionElement = document.querySelector("#description");
-descriptionElement.innerHTML = response.data.condition.description;
-let humidityElement = document.querySelector("#humidity");
-humidityElement.innerHTML = `${response.data.temperature.humidity}%`;
-let windSpeedElement = document.querySelector("#wind-speed");
-windSpeedElement.innerHTML = `${response.data.wind.speed} km/h`;
-let iconElement = document.querySelector("#icon");
-iconElement.src = response.data.condition.icon_url;
-iconElement.style.display = "block";
-}let searchForm = document.querySelector("#search-form");
 
+  let descriptionElement = document.querySelector("#description");
+  descriptionElement.innerHTML = response.data.condition.description;
+
+  let humidityElement = document.querySelector("#humidity");
+  humidityElement.innerHTML = `${response.data.temperature.humidity}%`;
+
+  let windSpeedElement = document.querySelector("#wind-speed");
+  windSpeedElement.innerHTML = `${response.data.wind.speed} km/h`;
+
+  let iconElement = document.querySelector("#icon");
+  iconElement.src = response.data.condition.icon_url;
+  iconElement.style.display = "block";
+}
+
+let searchForm = document.querySelector("#search-form");
 searchForm.addEventListener("submit", handleSearchSubmit);
