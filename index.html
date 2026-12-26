@@ -18,15 +18,17 @@
     <div class="weather-app">
       <header>
         <form id="search-form">
-          <input
-            type="search"
-            placeholder="Enter a city.."
-            required
-            class="search-input"
-            id="search-input"
-          />
-          <input type="submit" value="Search" class="search-button" />
-        </form>
+  <input
+    type="search"
+    placeholder="Enter a city.."
+    required
+    class="search-input"
+    id="search-input"
+  />
+  <input type="submit" value="Search" class="search-button" />
+</form>
+
+<p id="error-message" class="error-message"></p>
       </header>
 
       <main>
@@ -55,27 +57,30 @@
             <span class="current-temperature-unit">°C</span>
           </div>
         </div>
+
+        <!-- Five-day weather forecast -->
+        <div class="weather-forecast" id="forecast"></div>
+
       </main>
 
       <footer>
-  <p>
-    This project was coded by
-    <a href="https://github.com/pipi079" target="_blank">
-      Precious Memory Maromo
-    </a>,
-    is
-    <a href="https://github.com/pipi079/my-weather-app" target="_blank">
-      open-sourced on GitHub
-    </a>
-    and
-    <a href="https://my-weather-app-q15d.netlify.app/" target="_blank">
-      hosted on Netlify
-    </a>.
-  </p>
-</footer>
+        <p>
+          This project was coded by
+          <a href="https://github.com/pipi079" target="_blank">
+            Precious Memory Maromo
+          </a>,
+          is
+          <a href="https://github.com/pipi079/my-weather-app" target="_blank">
+            open-sourced on GitHub
+          </a>
+          and
+          <a href="https://my-weather-app-q15d.netlify.app/" target="_blank">
+            hosted on Netlify
+          </a>.
+        </p>
+      </footer>
     </div>
 
     <script src="src/index.js"></script>
   </body>
 </html>
-
